@@ -1,18 +1,20 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Api\AuthController;
 
-Route::post('/register', [AuthController::class, 'register']);
-Route::post('/login', [AuthController::class, 'login']);
+use App\Http\Controllers\Api\CategoriaController;
+use App\Http\Controllers\Api\ProductoController;
+use App\Http\Controllers\Api\CaducidadController;
 
-Route::middleware('auth:sanctum')->group(function () {
-    Route::post('/logout', [AuthController::class, 'logout']);
+// ==========================================
+// RUTAS API - SISTEMA DE CADUCIDADES
+// ==========================================
 
-    Route::get('/user', function (Illuminate\Http\Request $request) {
-        return response()->json([
-            'user' => $request->user(),
-            'roles' => $request->user()->getRoleNames(),
-        ]);
-    });
-});
+// CRUD DE CATEGORÍAS
+Route::apiResource('categorias', CategoriaController::class);
+
+// CRUD DE PRODUCTOS
+Route::apiResource('productos', ProductoController::class);
+
+// CRUD DE CADUCIDADES
+Route::apiResource('caducidades', CaducidadController::class);
