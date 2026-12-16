@@ -10,12 +10,20 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Producto extends Model
 {
     use HasFactory;
+
     protected $fillable = [
         'categoria_id',
         'nombre',
         'codigo_barras',
         'precio',
     ];
+
+    protected function casts(): array
+    {
+        return [
+            'precio' => 'decimal:2',
+        ];
+    }
 
     public function categoria(): BelongsTo
     {

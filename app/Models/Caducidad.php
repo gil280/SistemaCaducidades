@@ -9,7 +9,9 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class Caducidad extends Model
 {
     use HasFactory;
-     protected $table = 'caducidades';
+
+    protected $table = 'caducidades';
+
     protected $fillable = [
         'producto_id',
         'fecha_caducidad',
@@ -20,6 +22,7 @@ class Caducidad extends Model
     {
         return [
             'fecha_caducidad' => 'date',
+            'cantidad' => 'integer',
         ];
     }
 
