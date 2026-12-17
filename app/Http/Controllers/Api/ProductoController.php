@@ -9,7 +9,7 @@ use Illuminate\Validation\Rule;
 
 class ProductoController extends Controller
 {
-    // CONSULTAR TODOS LOS PRODUCTOS
+    
     public function index()
     {
         $productos = Producto::with(['categoria', 'caducidades'])->get();
@@ -20,7 +20,7 @@ class ProductoController extends Controller
         ], 200);
     }
 
-    // REGISTRAR UN PRODUCTO
+
     public function store(Request $request)
     {
         $datos = $request->validate([
@@ -76,7 +76,6 @@ class ProductoController extends Controller
         ], 200);
     }
 
-    // ELIMINAR UN PRODUCTO
     public function destroy(string $id)
     {
         $producto = Producto::findOrFail($id);

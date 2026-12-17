@@ -8,7 +8,6 @@ use Illuminate\Http\Request;
 
 class CategoriaController extends Controller
 {
-    // Mostrar todas las categorías
     public function index()
     {
         $categorias = Categoria::with('productos')->get();
@@ -16,7 +15,6 @@ class CategoriaController extends Controller
         return response()->json($categorias);
     }
 
-    // Registrar una categoría
     public function store(Request $request)
     {
         $datos = $request->validate([
@@ -32,7 +30,7 @@ class CategoriaController extends Controller
         ], 201);
     }
 
-    // Mostrar una categoría
+
     public function show(string $id)
     {
         $categoria = Categoria::with('productos')->findOrFail($id);
@@ -40,7 +38,6 @@ class CategoriaController extends Controller
         return response()->json($categoria);
     }
 
-    // Actualizar una categoría
     public function update(Request $request, string $id)
     {
         $categoria = Categoria::findOrFail($id);
@@ -58,7 +55,6 @@ class CategoriaController extends Controller
         ]);
     }
 
-    // Eliminar una categoría
     public function destroy(string $id)
     {
         $categoria = Categoria::findOrFail($id);

@@ -8,7 +8,6 @@ use Illuminate\Http\Request;
 
 class CaducidadController extends Controller
 {
-    // CONSULTAR TODAS LAS CADUCIDADES
     public function index()
     {
         $caducidades = Caducidad::with('producto')
@@ -24,7 +23,7 @@ class CaducidadController extends Controller
         ], 200);
     }
 
-    // REGISTRAR UNA CADUCIDAD
+    
     public function store(Request $request)
     {
         $datos = $request->validate([
@@ -54,7 +53,6 @@ class CaducidadController extends Controller
         ], 200);
     }
 
-    // ACTUALIZAR UNA CADUCIDAD
     public function update(Request $request, string $id)
     {
         $caducidad = Caducidad::findOrFail($id);
@@ -75,7 +73,7 @@ class CaducidadController extends Controller
         ], 200);
     }
 
-    // ELIMINAR UNA CADUCIDAD
+  
     public function destroy(string $id)
     {
         $caducidad = Caducidad::findOrFail($id);
@@ -87,7 +85,7 @@ class CaducidadController extends Controller
         ], 200);
     }
 
-    // CALCULAR EL ESTADO DE LA CADUCIDAD
+    
     private function agregarEstado(Caducidad $caducidad)
     {
         $hoy = now()->startOfDay();
