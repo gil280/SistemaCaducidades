@@ -13,11 +13,17 @@ use OpenApi\Attributes as OA;
     url: 'http://127.0.0.1:8000',
     description: 'Servidor local de desarrollo'
 )]
-#[OA\SecurityScheme(
-    securityScheme: 'bearerAuth',
-    type: 'http',
-    scheme: 'bearer',
-    bearerFormat: 'Token'
+#[OA\OpenApi(
+    components: new OA\Components(
+        securitySchemes: [
+            new OA\SecurityScheme(
+                securityScheme: 'bearerAuth',
+                type: 'http',
+                scheme: 'bearer',
+                bearerFormat: 'Token'
+            )
+        ]
+    )
 )]
 class OpenApiSpec
 {

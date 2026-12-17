@@ -234,6 +234,12 @@ return [
         */
         'securityDefinitions' => [
             'securitySchemes' => [
+                'bearerAuth' => [
+                 'type' => 'http',
+               'scheme' => 'bearer',
+             'bearerFormat' => 'Token',
+           'description' => 'Autenticación mediante token de Laravel Sanctum',
+],
                 /*
                  * Examples of Security schemes
                  */
@@ -281,6 +287,11 @@ return [
                 */
             ],
             'security' => [
+                
+             [
+        'bearerAuth' => [],
+    ],
+
                 /*
                  * Examples of Securities
                  */

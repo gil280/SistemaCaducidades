@@ -6,7 +6,7 @@ use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 use App\Http\Requests\UpdateCategoriaRequest;
 
-class UpdateCategoriaRequest extends FormRequest
+class StoreCategoriaRequest extends FormRequest
 {
     public function authorize(): bool
     {
