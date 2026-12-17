@@ -7,16 +7,21 @@ use App\Http\Controllers\Api\CategoriaController;
 use App\Http\Controllers\Api\ProductoController;
 use App\Http\Controllers\Api\CaducidadController;
 
-// AUTENTICACION
+
+Route::options('/{any}', function () {
+    return response()->noContent();
+})->where('any', '.*');
+
+
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
 
-// RUTAS PROTEGIDAS
+
 Route::middleware('auth:sanctum')->group(function () {
 
     Route::post('/logout', [AuthController::class, 'logout']);
 
-    // CATEGORIAS
+
     Route::get('/categorias', [CategoriaController::class, 'index'])
         ->middleware('permission:ver-categorias');
 
@@ -35,8 +40,6 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::delete('/categorias/{categoria}', [CategoriaController::class, 'destroy'])
         ->middleware('permission:eliminar-categorias');
 
-
-    // PRODUCTOS
     Route::get('/productos', [ProductoController::class, 'index'])
         ->middleware('permission:ver-productos');
 
@@ -55,8 +58,6 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::delete('/productos/{producto}', [ProductoController::class, 'destroy'])
         ->middleware('permission:eliminar-productos');
 
-
-    // CADUCIDADES
     Route::get('/caducidades', [CaducidadController::class, 'index'])
         ->middleware('permission:ver-caducidades');
 
